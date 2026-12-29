@@ -1,8 +1,10 @@
 # Kerr Flux
 
-**One orbit, two clocks** · Gravitational-wave theory · Research draft · 29 December 2026
+**Spin and precession in gravitational-wave fluxes from eccentric equatorial Kerr orbits**
 
-[Plain-language explanation and interactive orbit](https://phyous.github.io/kerr-flux/) · [Paper (PDF, 12 pages)](docs/paper.pdf) · [Download the verification package](https://phyous.github.io/kerr-flux/Kerr-verification.zip)
+Philip Youssef and GPT 6.3 Astra (AI collaborator) · Preprint for independent review · 29 December 2026
+
+[Plain-language explanation and interactive orbit](https://phyous.github.io/kerr-flux/) · [Paper (PDF, 11 pages)](docs/paper.pdf) · [Download the verification package](https://phyous.github.io/kerr-flux/Kerr-verification.zip)
 
 A small object travels around a spinning black hole. Its closest approach shifts from one lap to the next. What trace does that slower motion leave in the gravitational radiation?
 

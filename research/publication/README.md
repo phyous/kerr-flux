@@ -2,11 +2,11 @@
 
 **29 December 2026 · Internal research draft for independent scrutiny**
 
-[12-page report](../output/pdf/Kerr-verification.pdf) · [Forecast](forecast.json) · [Criteria fixed before running](protocol.md) · [Test output](tests.log) · [Larger truncations](stress.log)
+[11-page preprint](../output/pdf/Kerr-verification.pdf) · [Forecast](forecast.json) · [Criteria fixed before running](protocol.md) · [Test output](tests.log) · [Larger truncations](stress.log)
 
 ## Claims a reviewer can challenge separately
 
-1. The signed B9 expression on page 1 concerns the explicit q⁹ v¹⁹ term in the angular momentum bracket of Castillo et al. The first 11 even eccentricity coefficients through e²⁰ are public. The 10 further even coefficients through e⁴⁰ agree with our proposed closed form. A failure of the field calculation at e²², with the same basis and normalization, would be particularly informative. It is the first coefficient outside the original series and removes a one-dimensional ambiguity within the proposed degree bounds.
+1. The signed B9 expression in Eqs. (1)–(3) concerns the explicit q⁹ v¹⁹ term in the angular momentum bracket of Castillo et al. The first 11 even eccentricity coefficients through e²⁰ are public. The 10 further even coefficients through e⁴⁰ agree with our proposed closed form. A failure of the field calculation at e²², with the same basis and normalization, would be particularly informative. It is the first coefficient outside the original series and removes a one-dimensional ambiguity within the proposed degree bounds.
 2. The [general sequence](../family/combined.md) predicts a precession contribution beginning at spin powers 19 and 21 in the angular and energy leading sequences. The earliest affected orders are v³⁹ and v⁴³. The first *changes of order* occur at q²¹ v⁴¹ and q²³ v⁴⁵ respectively. The lowest nonzero eccentricity power for the precession contribution is e⁴. The angular coefficient of q²¹ v⁴¹ e⁴ is 117396186233749 / 149646281959190016. An additional independent contribution at the same weight could invalidate the general sequence without invalidating B9.
 
 Here v = 1/√p. These are coefficients inside the normalized outgoing brackets at leading mass ratio on equatorial eccentric geodesics. Use the unshifted spin-function basis of the [B9 review](b9review/README.md). The power of spin extracted this way is different from a Taylor coefficient of the complete flux in spin. Circular, extremal and joint strong-field limits require separate analysis.
@@ -46,7 +46,7 @@ The regular check uses archived wave samples and recomputes the derivations and 
     python3 publication/replay.py --workers 4 --batch eccA
     python3 publication/replay.py --workers 4
 
-For the original sweeps see [the first solver guide](../full/README.md). To build the PDF from [TeX](../paper/verification.tex) install Tectonic and run the following.
+For the original sweeps see [the first solver guide](../full/README.md). To regenerate the figure from the archived data and build the PDF from [TeX](../paper/verification.tex) install Tectonic and run the following.
 
     uv run --no-project --with reportlab --with pypdf python paper/verification.py
 

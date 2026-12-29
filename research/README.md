@@ -2,7 +2,7 @@
 
 **29 December 2026 · Proposed derivation, pending independent review**
 
-**Current verification** · [12-page report](output/pdf/Kerr-verification.pdf) · [Review guide](publication/README.md) · [Exact forecasts](publication/forecast.json) · [Test output](publication/tests.log)
+**Current verification** · [11-page preprint](output/pdf/Kerr-verification.pdf) · [Review guide](publication/README.md) · [Exact forecasts](publication/forecast.json) · [Test output](publication/tests.log)
 
 The additional verification round recovered the four further B9 terms e³⁴ through e⁴⁰. The proposed leading angular terms at spin powers 22 through 25 matched a new finite-field calculation through e⁸. See the separate [B9 audit](publication/b9review/README.md), [radial construction](publication/referee/README.md) and [interpolation argument](publication/bounds/README.md) for the assumptions still requiring independent review. From a fresh copy run `sh publication/run.sh` to check both rounds. The remainder of this overview describes the first round.
 
@@ -103,4 +103,4 @@ This concerns the explicit spin sector of a weak-field series at fixed e < 1 and
 
 The unmodified files in `data/` are by J. C. Castillo, C. Munna, Z. Nasipak, J. D. Brown and C. R. Evans, [Post-Newtonian expansion of the energy and angular momentum flux radiated to infinity, eccentric-equatorial orbits about a Kerr black hole](https://arxiv.org/abs/2611.30437) (2026), [UNC Gravitational Physics data release](https://github.com/UNC-Gravitational-Physics/EMRIs-Kerr-Eccentric-Equatorial-Null-Infinity-Fluxes/tree/09163036e4e7a119b6be7e4be0fef836955cd133), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reference constants in the tests were transcribed and arranged by ascending power of e².
 
-[Siemonsen, Steinhoff and Vines](https://arxiv.org/pdf/1712.08603#page=10) supply the source moments. [Henry and Khalil](https://arxiv.org/pdf/2308.13606#page=4) give the flux contractions. [Castillo et al. on orbital coordinates](https://arxiv.org/pdf/2612.12376#page=4) give the coordinate transformation. Applying these inputs to the missing eccentric coefficient is the conjectural step studied here.
+[Siemonsen, Steinhoff and Vines](https://arxiv.org/pdf/1712.08603#page=10) supply the source moments. [Henry and Khalil](https://arxiv.org/pdf/2308.13606#page=4) give the flux contractions. [M. Laxman](https://arxiv.org/pdf/2612.12376#page=4) gives the coordinate transformation. Applying these inputs to the missing eccentric coefficient is the conjectural step studied here.
