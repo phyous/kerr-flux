@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08141c">
+<title>One orbit, two clocks. A gravitational-wave puzzle | Kerr Flux</title>
+<meta name="description" content="A turning orbit around a spinning black hole led us to a candidate formula and a surprising prediction about gravitational waves. Explore the orbit and check the math.">
+<link rel="canonical" href="https://phyous.github.io/kerr-flux/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kerr Flux">
+<meta property="og:title" content="One orbit, two clocks.">
+<meta property="og:description" content="How the slow turn of an orbit could change the math of gravitational waves. An AI-assisted research draft with reproducible checks.">
+<meta property="og:url" content="https://phyous.github.io/kerr-flux/">
+<meta property="og:image" content="https://phyous.github.io/kerr-flux/orbit-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The golden trail of an orbit tracing a rosette around a black hole. One orbit, two clocks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phyous.github.io/kerr-flux/orbit-preview.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="orbit.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ne" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.8-.25.8-.56v-2.17c-3.26.71-3.95-1.39-3.95-1.39-.53-1.37-1.3-1.73-1.3-1.73-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.04 1.79 2.73 1.27 3.4.98.11-.76.41-1.27.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.5.12-3.1 0 0 .99-.32 3.22 1.2a11.4 11.4 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.6.24 2.8.12 3.1.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.79 1.08.79 2.18v3.22c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+</svg>
+<a class="skip" href="#story">Skip to explanation</a>
+<div class="sky" id="top">
+<header class="wrap">
+  <a href="#top" class="brand"><img width="38" height="38" alt="" src="mark.svg">Kerr Flux</a>
+  <nav aria-label="Main"><a href="#story">The story</a><a href="#checks">Evidence</a><a href="paper.pdf">Paper <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/kerr-flux"><svg class="ic git"><use href="#gh"/></svg> GitHub</a></nav>
+</header>
+<section class="hero wrap" aria-labelledby="heading">
+  <div class="intro">
+    <div class="eyebrow"><span class="dash"></span> Gravitational waves</div>
+    <h1 id="heading">One orbit,<br><em>two clocks.</em></h1>
+    <p>As an object circles a spinning black hole, its orbit slowly turns. That turn may explain a surprise in the math of gravitational waves.</p>
+    <div class="actions"><a class="cta" href="#story">Read the explanation <svg class="ic"><use href="#down"/></svg></a><a class="link" href="paper.pdf">Paper <span>PDF</span> <svg class="ic"><use href="#ne"/></svg></a></div>
+    <div class="status"><span></span>Research draft · Awaiting independent review</div>
+  </div>
+  <figure class="orbit">
+    <div class="picture">
+      <canvas id="skyplot" width="700" height="580" role="img" aria-label="A light traces a series of oval orbits around a central black hole. Each lap turns slightly, making a flower-like pattern."></canvas>
+      <noscript><p>A fixed ellipse repeats the same path. When it turns a little each lap, the path traces a rosette.</p></noscript>
+    </div>
+    <div class="controls">
+      <button class="run" id="run" type="button" aria-label="Pause animation" title="Pause animation"><svg class="pause-icon" viewBox="0 0 16 16"><path d="M5 3v10m6-10v10"/></svg><svg class="play-icon" viewBox="0 0 16 16"><path d="M4 2 14 8 4 14Z"/></svg></button>
+      <div role="group" aria-label="Compare orbits" class="modes">
+        <button type="button" data-turn="0" aria-pressed="false">Fixed ellipse</button>
+        <button type="button" data-turn="1" aria-pressed="true">Turning ellipse</button>
+      </div>
+    </div>
+    <figcaption><span id="description">The closest point shifts with each lap.</span> <span>Illustration, not to scale.</span></figcaption>
+  </figure>
+</section>
+</div>
+<main><div class="paper">
+<section id="story" class="split wrap">
+  <div class="aside"><p class="eyebrow"><span class="dash"></span> The story</p><h2>Watch the <br>closest point.</h2></div>
+  <div class="body">
+    <p class="lead">Imagine putting a pin on a map every time a small object swings closest to a black hole.</p>
+    <p>In a simple oval orbit, the pins would pile up in one place. In Einstein’s theory of gravity, the closest point can shift each lap. Over time, the pins draw a ring. That slow turn is called <strong>precession</strong>.</p>
+    <p>Now you have two ways to tell time. One clock counts laps. The other tracks how long it takes the orbit itself to turn all the way around. <a class="textlink" href="#top">Try switching between the two paths above.</a></p>
+    <p>As the object moves, it sends out ripples in spacetime. These gravitational waves carry away energy and angular momentum, a measure of the object’s orbital motion. Little by little, the orbit shrinks. The two clocks help shape the waves that escape.</p>
+  </div>
+</section>
+<section class="split wrap">
+  <div class="aside"><p class="eyebrow"><span class="num">01</span> First result</p><h2>A gap in <br>the formula.</h2></div>
+  <div class="body">
+    <p>In November 2026, <a href="https://arxiv.org/pdf/2611.30437#page=16">Castillo and colleagues</a> singled out one gap in a set of formulas for how much angular momentum the waves carry away. They had calculated ten nonzero terms showing how one small effect changes as the orbit becomes more stretched out.</p>
+    <p>Think of seeing the beginning of a number sequence. Many rules could fit the numbers you already have. A useful rule needs to tell you what comes next.</p>
+    <p>We worked out a formula that could fill the gap in <strong>Equation B9</strong>. It matched all ten known terms. We then compared it with a separate calculation of the waves that never took the proposed formula as input.</p>
+    <p>If the formula holds, we can calculate this piece for any allowed stretch of the orbit in our model, even when a short list of terms would give a poor approximation.</p>
+    <figure class="checks-figure">
+      <div class="sequence">
+        <div><b>10</b><span>Published terms</span><div class="dots" aria-hidden="true"></div></div>
+        <div><b>10</b><span>Additional terms</span><div class="dots" aria-hidden="true"></div></div>
+      </div>
+      <figcaption>All 20 matched. We calculated the second set from the waves. We’re waiting for an independent check.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="split wrap">
+  <div class="aside"><p class="eyebrow"><span class="num">02</span> Second result</p><h2>The slow turn <br>left a clue.</h2></div>
+  <div class="body">
+    <p>Physicists calculate these waves in layers, starting with the biggest effects and adding smaller corrections. The black hole’s spin appears in many layers. A simple pattern seemed to predict where each new power of spin would first show up.</p>
+    <p>Then we followed the slow clock. One part of the wave oscillates twice each time the oval turns all the way around. A logarithm of that frequency in the equations suggested something surprising.</p>
+    <blockquote>Two tiny effects should appear a whole step earlier in the calculation than the simple pattern predicts.</blockquote>
+    <p>“Earlier” means earlier in a mathematical expansion. It says nothing about when the waves arrive at Earth.</p>
+    <p>We tested the idea by switching off just the changing part of that logarithm in the calculation. Both early terms disappeared. Restoring it brought both back. The test isolates a possible cause within our model.</p>
+    <details>
+      <summary>The two predictions in technical terms</summary>
+      <p>One step is one post-Newtonian (PN) order, or two powers of <i>v</i> = 1/√<i>p</i>. Here <i>p</i> is the dimensionless semi-latus rectum and <i>q</i> is the signed spin of the black hole.</p>
+      <table><thead><tr><th>Outgoing flux</th><th>Simple pattern</th><th>Proposed</th></tr></thead>
+      <tbody><tr><th>Angular momentum, <i>q</i>²¹</th><td>21.5PN</td><td>20.5PN</td></tr><tr><th>Energy, <i>q</i>²³</th><td>23.5PN</td><td>22.5PN</td></tr></tbody></table>
+      <p>These are explicit spin powers in the normalized fluxes. The precession contribution vanishes for a circular orbit. See <a href="paper.pdf#page=8">pages 8–12 of the draft</a> for the derivation and the limits of our tests.</p>
+    </details>
+  </div>
+</section>
+</div>
+<section id="checks" class="evidence">
+  <div class="split wrap">
+    <div class="aside"><p class="eyebrow"><span class="dash"></span> Evidence</p><h2>How sure <br>are we?</h2></div>
+    <div class="body">
+      <p class="lead">Both results are proposals in classical general relativity. They’re ready for someone else to try to break.</p>
+      <p>Recent work on computer-checked mathematics inspired us to try this. We used AI to help derive formulas, write code and look for errors. Lean, a proof assistant, checked selected steps of the algebra.</p>
+      <p>For the wave calculations, we compared exact remainders after dividing by large primes. That let us test very large numbers without rounding them. The calculations share physical assumptions, and a mistake in those assumptions could survive every test.</p>
+      <p>The orbit is idealized. The object is very small compared with the black hole and travels in its equatorial plane. These effects are tiny in the weak field. We haven’t shown a measurable improvement for a detector.</p>
+      <p>For an independent test, the first question is simple to state. Can someone using a different wave code recover the first term beyond the published B9 series?</p>
+      <div class="source-links"><a href="https://github.com/phyous/kerr-flux#check-it-independently">Try the check <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/kerr-flux/blob/main/research/publication/tests.log">View test log <svg class="ic"><use href="#ne"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section id="paper" class="wrap split reading">
+  <div class="aside"><p class="eyebrow"><span class="dash"></span> Research materials</p><h2>Read the work.</h2></div>
+  <div class="materials">
+    <a href="paper.pdf"><span>Research paper <small>PDF · 12 pages</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a href="https://github.com/phyous/kerr-flux"><span>Code and derivations <small>GitHub</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a href="Kerr-verification.zip" download><span>Verification package <small>ZIP · 2.8 MB</small></span><svg class="ic"><use href="#down"/></svg></a>
+    <a href="https://arxiv.org/abs/2611.30437"><span>Castillo et al. <small>Original paper · arXiv</small></span><svg class="ic"><use href="#ne"/></svg></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img width="32" height="32" alt="" src="mark.svg">Kerr Flux</a><span>Research draft · 29 December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
