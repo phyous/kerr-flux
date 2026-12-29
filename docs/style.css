@@ -118,7 +118,7 @@ footer .brand{font-size:23px}
   .orbit figcaption{font-size:12px;max-width:100%}.orbit figcaption span{display:block}
   .modes button{font-size:13px;padding:8px 14px}
   .split{display:block;padding-block:56px}.aside{position:static;margin-bottom:25px}
-  .aside br{display:none}h2{margin-top:17px;font-size:44px;max-width:14ch;text-wrap:pretty}
+  .aside h2 br{display:none}h2{margin-top:17px;font-size:44px;max-width:14ch;text-wrap:pretty}
   .aside br+*{margin-left:.2em}.sequence b{font-size:34px}
   .sequence>div{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px}.dots{margin:0}
   .dots:before{background-image:radial-gradient(circle at center,currentColor 0 4px,transparent 4.6px)}
